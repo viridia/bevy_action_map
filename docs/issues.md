@@ -19,7 +19,7 @@ part that stays good. Re-verify before acting on one.
 **Numbering.** Each entry's number is a permanent identity from a single counter, independent of its
 tier, and never reused. A gap in the sequence is a retired entry.
 
-**Next: 1082.**
+**Next: 1083.**
 
 **What the tiers mean.**
 
@@ -51,6 +51,19 @@ player does. A debug overlay is the observer, not play.
 _Fix, sketched (E[1]):_ `why_not_id` tests `intent_for_slot(slot) == ActionIntent::Button` beside
 the bit, the same condition the evaluator uses; or the arming sites mark `Button` slots only. The
 first is one line and leaves the arming sites alone.
+
+### 1082 Two chords of one key are reported as a duplicate binding
+
+`plan.rs`, the duplicate check in the plan's binding loop (`DuplicateBinding`) · seen in every
+Panoply launch, the cause read in `plan.rs`
+
+The check compares two bindings' `action` and `input`, but `.with()` puts a chord's modifiers in
+`chord`, not `input`. So an action bound to Ctrl+Z and to Super+Z, as Panoply binds undo and redo
+for each platform, warns at every launch that it reads `KeyZ` twice, though the two never fire
+together.
+
+_Fix, sketched (E[1]):_ the duplicate test compares `chord` beside `input`, with a test binding one
+key under two modifiers.
 
 ---
 
